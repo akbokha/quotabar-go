@@ -83,6 +83,13 @@ function gauge(w){
     <div class="track" aria-hidden="true">${ticks}</div>
     <div class="timing">${clock?'<span data-reset="'+w.reset+'"></span><time>'+clock+'</time>':'Reset unavailable'}</div></div>`
 }
+function byUsage(rows,now=Date.now()){
+  // Different windows can count the same usage, so never add them together.
+  const peak=row=>Math.max(-1,...row.windows
+    .filter(w=>!w.reset || Date.parse(w.reset)>now)
+    .map(w=>w.used))
+  return [...rows].sort((a,b)=>peak(b)-peak(a))
+}
 function render(){
   if(!data)return
   $('.switch').hidden=false
@@ -94,7 +101,7 @@ function render(){
     statusLine.className=age>=15?'warn':''
   }else statusLine.className=demo?'warn':''
 
-  cards.innerHTML=rows.map(({id,updated,windows})=>{
+  cards.innerHTML=byUsage(rows).map(({id,updated,windows})=>{
     const [name,provider,color]=brands[id],age=updated?Math.max(0,Math.floor((Date.now()-Date.parse(updated))/60000)):null
     return `<article style="--accent:${color}"><section><div class="logo" aria-hidden="true">${icons[id]}</div>
     <h2>${name}</h2><small>${provider}</small>

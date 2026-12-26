@@ -64,3 +64,21 @@ test('live export strips identities, custom names, diagnostics and unknown provi
   assert.equal(rows[1].windows[0].used,0)
   assert.equal(rows[1].windows[1].slot,'Limit 2')
 })
+
+import {readFileSync} from 'node:fs'
+import {runInNewContext} from 'node:vm'
+test('dashboard ranks by peak current usage, with zero and unavailable readings last',()=>{
+  const html=readFileSync(new URL('./index.html',import.meta.url),'utf8')
+  const sort=runInNewContext(html.slice(html.indexOf('function byUsage('),html.indexOf('function render()'))+';byUsage')
+  const rows=[
+    {id:'claude',windows:[]},
+    {id:'gemini',windows:[{used:0}]},
+    {id:'codex',windows:[{used:40},{used:50}]},
+    {id:'antigravity',windows:[{used:1},{used:80}]},
+    {id:'expired',windows:[{used:99,reset:'2020-01-01T00:00:00Z'}]},
+    {id:'tie',windows:[{used:50}]}
+  ]
+  assert.equal(sort(rows).map(r=>r.id).join(','),'antigravity,codex,tie,gemini,claude,expired')
+  assert.equal(rows[0].id,'claude')
+  assert.match(html,/cards.innerHTML=byUsage\(rows\).map/)
+})
