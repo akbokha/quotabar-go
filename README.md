@@ -1,14 +1,26 @@
 # QuotaBar Go
 
-**Check your AI limits from your phone, even after you close your Mac.** An unofficial companion to [CodexBar](https://github.com/steipete/CodexBar) by Peter Steinberger and contributors.
+**Check AI limits on your phone without sharing your provider credentials with the dashboard.** Keep using the original CodexBar on your Mac and host the encrypted readings in your own Cloudflare account.
+
+An unofficial companion to [CodexBar](https://github.com/steipete/CodexBar) by Peter Steinberger and contributors.
 
 [Download for Mac](https://github.com/akbokha/quotabar-go/releases/latest/download/QuotaBar-Go.zip) · [Installation](#set-up-your-phone) · [Local mode](docs/local.md) · [Privacy](SECURITY.md)
 
-![A phone showing fictional session and weekly allowances for Codex and Claude, with percentages and reset times](docs/images/launch.png)
+![Check your limits. Keep control. A phone shows demo readings for Codex and Claude without needing their login credentials.](docs/images/launch.png)
 
-Out of Claude for the next hour? See how much Codex you have left before switching. QuotaBar Go puts **Codex, Claude, Gemini and Antigravity** on one screen. Tap **Used** or **Remaining** to change how you read every gauge.
+## Why I built QuotaBar Go
 
-The Mac checks every five minutes while you're logged in and awake. When the Mac sleeps, your phone keeps showing the last reading and counting down. **Check the sync time** before relying on a percentage. A countdown reaching zero doesn't confirm a reset.
+I wanted to check when Claude would reset while my Mac was closed. [CodexBar Mobile](https://github.com/o1xhack/CodexBar-Mobile) already offered an iPhone app with iCloud sync, but it required switching to its companion Mac build. I wanted to keep the original CodexBar in charge of my signed-in accounts and decide exactly what my phone could access.
+
+**My phone needs to know when a limit resets. It doesn’t need permission to use my AI accounts.** QuotaBar Go asks the original CodexBar CLI for a usage report, filters it on the Mac and encrypts the readings before upload. The pairing QR gives your phone a separate read token and decryption key. Neither can sign in to OpenAI, Anthropic or Google.
+
+You control the deployment and can [revoke phone access](docs/help.md) without changing your provider logins. You still need to trust the software on your Mac and the code served by your Cloudflare account. [Read the security model](SECURITY.md).
+
+## What you can check
+
+QuotaBar Go puts **Codex, Claude, Gemini and Antigravity** on one screen. Tap **Used** or **Remaining** to change how you read every gauge.
+
+The Mac checks every five minutes while it’s awake and you’re logged in. When the Mac sleeps, your phone keeps showing the last reading and counting down. **Check the sync time** before relying on a percentage. A countdown reaching zero doesn't confirm a reset.
 
 ## Set up your phone
 
@@ -25,7 +37,7 @@ Prefer to try the interface first? Run `sh start.sh --demo` from the extracted f
 
 ## What leaves your Mac?
 
-![Mac filters and encrypts the readings, Cloudflare stores the latest snapshot, and your phone decrypts it](docs/images/steps.png)
+![CodexBar handles provider authentication. Your Cloudflare account stores one encrypted snapshot. Your phone gets read access to that snapshot.](docs/images/steps.png)
 
 CodexBar handles provider authentication. QuotaBar Go keeps only supported provider IDs, fixed limit labels, percentages and timestamps. Your Mac encrypts that data before uploading it. Your phone decrypts it locally. Each upload replaces the previous snapshot, which expires after seven days without an update.
 
