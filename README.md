@@ -10,11 +10,17 @@ An unofficial companion to [CodexBar](https://github.com/steipete/CodexBar) by P
 
 ## Why I built QuotaBar Go
 
-I wanted to check my AI limits from my phone while my Mac was closed. [CodexBar Mobile](https://github.com/o1xhack/CodexBar-Mobile) already does that. Its iPhone app pairs with a separately maintained version of CodexBar for Mac.
+I loved CodexBar, but I wanted to check my AI allowances from my phone, even when my Mac was closed.
 
-**What mattered to me was which Mac app could use my signed-in accounts.** To check a limit, the Mac app may use a session token or cookie. Depending on the provider, that credential can authorize more than a usage check. Switching Mac apps would mean trusting another maintainer and their future updates with that access.
+[CodexBar Mobile](https://github.com/o1xhack/CodexBar-Mobile) already offered this functionality. However, it required replacing the original Mac app with a separately maintained version.
 
-With QuotaBar Go, the original CodexBar still checks my accounts. QuotaBar Go reads its report, filters it down to usage figures and reset times, and encrypts those readings on my Mac. If someone gets my dashboard pairing credentials, they can see my usage, but they can’t use those credentials to sign in or spend my allowance.
+That gave me pause. CodexBar can access sensitive credentials to retrieve usage statistics, and those credentials may grant access to much more than just usage data. I wasn't comfortable extending that trust to another application and its future updates.
+
+**I wanted to check my usage without giving another app the keys to my AI accounts.**
+
+So I built QuotaBar Go. It lets the original CodexBar handle authentication, extracts only the usage information, encrypts it locally and makes it available on your phone through infrastructure you control.
+
+Even if someone obtains your dashboard credentials, they cannot use them to access your AI accounts or consume your subscriptions.
 
 You control the deployment and can [revoke phone access](docs/help.md) without changing your provider logins. You still need to trust the software on your Mac and the code served by your Cloudflare account. [Read the security model](SECURITY.md).
 
