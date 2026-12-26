@@ -1,0 +1,42 @@
+# QuotaBar Go
+
+**Check your AI limits from your phone, even after you close your Mac.** An unofficial companion to [CodexBar](https://github.com/steipete/CodexBar) by Peter Steinberger and contributors.
+
+[Download for Mac](https://github.com/akbokha/quotabar-go/releases/latest/download/QuotaBar-Go.zip) · [Installation](#set-up-your-phone) · [Local mode](docs/local.md) · [Privacy](SECURITY.md)
+
+![A phone showing fictional session and weekly allowances for Codex and Claude, with percentages and reset times](docs/images/launch.png)
+
+Out of Claude for the next hour? See how much Codex you have left before switching. QuotaBar Go puts **Codex, Claude, Gemini and Antigravity** on one screen. Tap **Used** or **Remaining** to change how you read every gauge.
+
+The Mac checks every five minutes while you're logged in and awake. When the Mac sleeps, your phone keeps showing the last reading and counting down. **Check the sync time** before relying on a percentage. A countdown reaching zero doesn't confirm a reset.
+
+## Set up your phone
+
+You'll need a Mac with [CodexBar](https://github.com/steipete/CodexBar/releases) in Applications, [Node.js 26 or newer](https://nodejs.org/en/download) with npm, and a [Cloudflare account](https://dash.cloudflare.com/sign-up). No GitHub account, custom domain or phone app required.
+
+1. **Check CodexBar.** Open it on your Mac and confirm you can see your quotas. The dashboard can only show limits CodexBar reports.
+2. **Run the installer.** [Download the ZIP](https://github.com/akbokha/quotabar-go/releases/latest/download/QuotaBar-Go.zip), unzip it and open **Setup.command**. It's a shell script. If you prefer Terminal, type `sh ` with a trailing space, drag the file into Terminal and press Return.
+3. **Sign in to Cloudflare.** Confirm the setup prompt and authorize Wrangler in your browser. Pick a workers.dev subdomain if asked. The installer deploys your own copy and starts a background sync agent.
+4. **Scan the QR code** that opens in Preview. Open the link in Safari and allow a minute for the first update. Use **Share → Add to Home Screen** for quick access.
+
+**Keep your QR private.** Anyone with it can read your dashboard. The installer never asks you to paste an AI provider password, API key or session cookie. [Pair another device or revoke access](docs/help.md).
+
+Prefer to try the interface first? Run `sh start.sh --demo` from the extracted folder and open [localhost](http://127.0.0.1:4783). Demo mode uses fictional readings and needs no Cloudflare account.
+
+## What leaves your Mac?
+
+![Mac filters and encrypts the readings, Cloudflare stores the latest snapshot, and your phone decrypts it](docs/images/steps.png)
+
+CodexBar handles provider authentication. QuotaBar Go keeps only supported provider IDs, fixed limit labels, percentages and timestamps. Your Mac encrypts that data before uploading it. Your phone decrypts it locally. Each upload replaces the previous snapshot, which expires after seven days without an update.
+
+Five-minute sync uses up to 288 scheduled writes per day. That fits the [Cloudflare Free allowance](https://developers.cloudflare.com/kv/platform/pricing/) of 1,000 KV writes per day if you have enough quota left. Limits are shared across your account.
+
+## On a larger screen
+
+![Demo showing aligned session and weekly gauges for Codex, Claude and Gemini](docs/images/desktop.png)
+
+Provider support depends on your CodexBar version and account. Missing limits appear as unavailable. Claude usage through Antigravity belongs to Google's quota, separate from a direct Anthropic subscription.
+
+[Setup help and uninstall](docs/help.md) · [How to run locally](docs/local.md) · [Security model](SECURITY.md) · [MIT license](LICENSE)
+
+Provider artwork comes from [CodexBar](https://github.com/steipete/CodexBar/tree/v0.88.3/docs/logos) under its [upstream license](LICENSE-upstream). Trademarks belong to their owners. QuotaBar Go is independently maintained.

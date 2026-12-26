@@ -1,0 +1,25 @@
+{
+  "name": "quotabar-go",
+  "version": "1.0.0",
+  "description": "Check AI usage and reset times on your phone with a private dashboard for CodexBar.",
+  "scripts": {
+    "test": "node --test test.mjs cloud.test.mjs",
+    "setup": "node setup.mjs",
+    "build": "node build.mjs"
+  },
+  "keywords": [
+    "codexbar",
+    "quota",
+    "usage",
+    "claude",
+    "gemini",
+    "codex",
+    "cloudflare-workers"
+  ],
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  },
+  "private": true
+}

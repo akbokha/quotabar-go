@@ -1,0 +1,13 @@
+node_modules/
+.wrangler/
+public/
+.env*
+.dev.vars*
+.DS_Store
+*.log
+device.json
+Pair.png
+upload-*.json
+*.plist
+*.zip
+.deploy-local.json
