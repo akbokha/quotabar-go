@@ -1,10 +1,10 @@
 # QuotaBar Go
 
-**See what’s left across your AI accounts and when each limit resets. Your provider credentials stay out of the dashboard.** Keep using the original CodexBar on your Mac and host the encrypted readings in your own Cloudflare account.
+**See what’s left across your AI accounts and when each limit resets. Your provider credentials stay out of the dashboard.** Keep the original CodexBar and choose where to host your dashboard. **Cloudflare is optional.**
 
 An unofficial companion to [CodexBar](https://github.com/steipete/CodexBar) by Peter Steinberger and contributors.
 
-[Download for Mac](https://github.com/akbokha/quotabar-go/releases/latest/download/QuotaBar-Go.zip) · [Installation](#set-up-your-phone) · [Local mode](docs/local.md) · [Privacy](SECURITY.md)
+[Download for Mac](https://github.com/akbokha/quotabar-go/releases/latest/download/QuotaBar-Go.zip) · [Hosting options](#choose-your-hosting) · [Local mode](docs/local.md) · [Privacy](SECURITY.md)
 
 ![Check your limits. Keep control. A phone shows demo readings for Codex and Claude without needing their login credentials.](docs/images/launch.png)
 
@@ -18,19 +18,30 @@ That gave me pause. CodexBar can access sensitive credentials to retrieve usage 
 
 **I wanted to check my usage without giving another app the keys to my AI accounts.**
 
-So I built QuotaBar Go. It lets the original CodexBar handle authentication, extracts only the usage information, encrypts it locally and makes it available on your phone through infrastructure you control.
+So I built QuotaBar Go. It lets the original CodexBar handle authentication, filters the usage report on your Mac and makes the readings available on your phone. With cloud sync enabled, your Mac encrypts each reading before upload.
 
 Even if someone obtains your dashboard credentials, they cannot use them to access your AI accounts or consume your subscriptions.
 
-You control the deployment and can [revoke phone access](docs/help.md) without changing your provider logins. You still need to trust the software on your Mac and the code served by your Cloudflare account. [Read the security model](SECURITY.md).
+You control the deployment and can [revoke phone access](docs/help.md) without changing your provider logins. You still need to trust the software on your Mac and the code served by your chosen host. [Read the security model](SECURITY.md).
 
 ## What you can check
 
 QuotaBar Go puts **Codex, Claude, Gemini and Antigravity** on one screen. Each gauge shows how much you have left. Providers with the highest percentage used appear first.
 
-The Mac checks every five minutes while it’s awake and you’re logged in. When the Mac sleeps, your phone keeps showing the last reading and counting down. **Check the sync time** before relying on a percentage. A countdown reaching zero doesn't confirm a reset.
+The Mac checks every five minutes while it’s awake and you’re logged in. With cloud sync, even when the Mac sleeps your phone keeps showing the last reading and counting down. **Check the sync time** before relying on a percentage. A countdown reaching zero doesn't confirm a reset.
+
+## Choose your hosting
+
+| Where it runs | When your Mac sleeps | How to start |
+| --- | --- | --- |
+| Your Mac, with private phone access via Tailscale | The dashboard is unavailable until your Mac wakes up. | [Run locally](docs/local.md). No Cloudflare account needed. |
+| Your own Cloudflare account | Your phone can open the last encrypted snapshot and show reset countdowns. | [Use the guided installer](#set-up-your-phone). |
+
+**Prefer another host?** You can adapt the open-source project to your own server or cloud provider. The bundled installer targets Cloudflare Workers and KV. Other cloud deployments require a compatible storage API, changes to the deployment and pairing flow, and an update to the uploader’s `workers.dev` address check. Changing the URL alone won’t work.
 
 ## Set up your phone
+
+These steps cover **optional Cloudflare sync**. For a Mac-only setup, follow the [local guide](docs/local.md).
 
 You'll need a Mac with [CodexBar](https://github.com/steipete/CodexBar/releases) in Applications, [Node.js 26 or newer](https://nodejs.org/en/download) with npm, and a [Cloudflare account](https://dash.cloudflare.com/sign-up). No GitHub account, custom domain or phone app required.
 
@@ -43,7 +54,7 @@ You'll need a Mac with [CodexBar](https://github.com/steipete/CodexBar/releases)
 
 Prefer to try the interface first? Run `sh start.sh --demo` from the extracted folder and open [localhost](http://127.0.0.1:4783). Demo mode uses fictional readings and needs no Cloudflare account.
 
-## What leaves your Mac?
+## What leaves your Mac with Cloudflare sync?
 
 ![CodexBar handles provider authentication. Your Cloudflare account stores one encrypted snapshot. Your phone gets read access to that snapshot.](docs/images/steps.png)
 
