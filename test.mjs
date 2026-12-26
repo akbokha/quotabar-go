@@ -82,3 +82,12 @@ test('dashboard ranks by peak current usage, with zero and unavailable readings 
   assert.equal(rows[0].id,'claude')
   assert.match(html,/cards.innerHTML=byUsage\(rows\).map/)
 })
+
+test('gauges always show remaining allowance without a display toggle',()=>{
+  const html=readFileSync(new URL('./index.html',import.meta.url),'utf8')
+  const gauge=runInNewContext(html.slice(html.indexOf('function gauge('),html.indexOf('function byUsage('))+';gauge')
+  for(const [used,left] of [[0,100],[28,72],[99.9,0.1],[100,0]]){
+    assert.ok(gauge({used,slot:'Session'}).includes('<strong>'+left+'% left</strong>'))
+  }
+  assert.doesNotMatch(html,/aria-pressed|class="switch"/)
+})

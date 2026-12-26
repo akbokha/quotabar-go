@@ -26,7 +26,7 @@ You control the deployment and can [revoke phone access](docs/help.md) without c
 
 ## What you can check
 
-QuotaBar Go puts **Codex, Claude, Gemini and Antigravity** on one screen. Tap **Used** or **Remaining** to change how you read every gauge.
+QuotaBar Go puts **Codex, Claude, Gemini and Antigravity** on one screen. Each gauge shows how much you have left. Providers with the highest percentage used appear first.
 
 The Mac checks every five minutes while it’s awake and you’re logged in. When the Mac sleeps, your phone keeps showing the last reading and counting down. **Check the sync time** before relying on a percentage. A countdown reaching zero doesn't confirm a reset.
 
