@@ -21,4 +21,4 @@ if [ "$(/Applications/CodexBar.app/Contents/Helpers/CodexBarCLI dashboard --help
 fi
 echo 'Installing the pinned Cloudflare deployment tool…'
 npm ci --no-audit --no-fund --ignore-scripts --loglevel=error
-node setup.mjs
+node scripts/setup.mjs

@@ -52,7 +52,7 @@ You'll need a Mac with [CodexBar](https://github.com/steipete/CodexBar/releases)
 
 **Keep your QR private.** Anyone with it can read your dashboard. The installer never asks you to paste an AI provider password, API key or session cookie. [Pair another device or revoke access](docs/help.md).
 
-Prefer to try the interface first? Run `sh start.sh --demo` from the extracted folder and open [localhost](http://127.0.0.1:4783). Demo mode uses fictional readings and needs no Cloudflare account.
+Prefer to try the interface first? Run `sh scripts/start.sh --demo` from the extracted folder and open [localhost](http://127.0.0.1:4783). Demo mode uses fictional readings and needs no Cloudflare account.
 
 ## What leaves your Mac with Cloudflare sync?
 

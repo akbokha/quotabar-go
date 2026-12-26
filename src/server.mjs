@@ -42,11 +42,12 @@ function example() {
 }
 
 export function create(read, demo=false, hostname='') {
-  const html = readFileSync(new URL('./index.html',import.meta.url),'utf8')
+  const web = new URL('../web/',import.meta.url)
+  const html = readFileSync(new URL('index.html',web),'utf8')
   const allowed = new Set(['localhost:4783','127.0.0.1:4783'])
   if (hostname && /^[a-z0-9.-]+\.ts\.net$/.test(hostname)) allowed.add(hostname)
   const assets = new Map(['manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png']
-    .map(file => ['/'+file, readFileSync(new URL(file,import.meta.url))]))
+    .map(file => ['/'+file, readFileSync(new URL(file,web))]))
   return http.createServer((req,res) => {
     const nonce = randomBytes(18).toString('base64')
     res.setHeader('Cache-Control','no-store')

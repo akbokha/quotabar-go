@@ -1,11 +1,14 @@
 import './build.mjs'
 import {randomBytes} from 'node:crypto'
 import {homedir} from 'node:os'
+import {join} from 'node:path'
+import {fileURLToPath} from 'node:url'
 import {existsSync,mkdirSync,writeFileSync,readFileSync,copyFileSync,unlinkSync,chmodSync} from 'node:fs'
 import {execFileSync,spawn} from 'node:child_process'
 import {createInterface} from 'node:readline/promises'
 
 process.umask(0o077)
+const root=fileURLToPath(new URL('..',import.meta.url))
 const home=homedir(),dir=home+'/Library/Application Support/QuotaBar Go'
 const label='local.quotabargo.sync',domain='gui/'+process.getuid()
 const plist=home+'/Library/LaunchAgents/'+label+'.plist'
@@ -26,7 +29,7 @@ const device=existsSync(id)?JSON.parse(readFileSync(id)):{name:'quotabar-go-'+se
 if(!device.key||process.argv.includes('--rotate'))Object.assign(device,{key:secret(),read:secret(),write:secret()})
 function pair(){
   const link=device.url+'/#'+device.read+device.key
-  run('/usr/bin/osascript',['-l','JavaScript','pair.js',qr],{input:link,stdio:['pipe','inherit','inherit']})
+  run('/usr/bin/osascript',['-l','JavaScript',join(root,'scripts/pair.js'),qr],{input:link,stdio:['pipe','inherit','inherit']})
   chmodSync(qr,0o600)
   run('open',[qr])
   console.log('3/3  Scan the private QR in Preview with your phone camera.')
@@ -42,18 +45,18 @@ const prompt=createInterface({input:process.stdin,output:process.stdout})
 const ok=await prompt.question('Continue with Cloudflare sign-in? [y/N] ')
 prompt.close()
 if(!/^y(es)?$/i.test(ok.trim()))process.exit()
-const cli='./node_modules/.bin/wrangler'
+const cli=join(root,'node_modules/.bin/wrangler')
 process.env.WRANGLER_SEND_METRICS='false'
 process.env.WRANGLER_HIDE_BANNER='true'
 if(!process.argv.includes('--signed-in')){
   console.log('Approve Wrangler in your browser and return here. No provider password is needed.')
-  run(cli,['login'])
+  run(cli,['login'],{cwd:root})
 }
 const temp=dir+'/upload-'+secret()+'.json'
 writeFileSync(temp,JSON.stringify({READ:device.read,WRITE:device.write}),{flag:'wx'})
 let output=''
 try{
-  const child=spawn(cli,['deploy','--name',device.name,'--secrets-file',temp],{stdio:['inherit','pipe','inherit']})
+  const child=spawn(cli,['deploy','--name',device.name,'--secrets-file',temp],{cwd:root,stdio:['inherit','pipe','inherit']})
   child.stdout.on('data',chunk=>{output+=chunk;process.stdout.write(chunk)})
   const status=await new Promise(resolve=>child.once('close',resolve))
   if(status!==0)throw Error('Deployment did not finish.')
@@ -62,7 +65,7 @@ const url=output.match(/https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev/g)?.find(
 if(!url||!url.startsWith('https://'+device.name+'.'))throw Error('No matching workers.dev address found.')
 device.url=url
 writeFileSync(id,JSON.stringify(device))
-for(const file of ['sync.mjs','filter.mjs','server.mjs','push.sh'])copyFileSync(file,dir+'/'+file)
+for(const [src,dest] of [['src/sync.mjs','sync.mjs'],['src/filter.mjs','filter.mjs'],['src/server.mjs','server.mjs'],['scripts/push.sh','push.sh']])copyFileSync(join(root,src),dir+'/'+dest)
 mkdirSync(home+'/Library/LaunchAgents',{recursive:true})
 const xml=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 writeFileSync(plist,`<?xml version="1.0" encoding="UTF-8"?>

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import http from 'node:http'
-import {create,project} from './server.mjs'
+import {create,project} from '../src/server.mjs'
 const stamp='2026-12-25T01:00:00Z'
 const entry={provider:'codex',updatedAt:stamp,quotaOwnerKey:'PRIVATE',details:['PRIVATE'],
   primary:{usedPercent:36.4,windowMinutes:300,resetsAt:stamp,title:'PRIVATE',cookie:'PRIVATE'},
@@ -48,7 +48,7 @@ test('HTTP boundaries and errors',async t=>{
   assert.equal(error.body,'')
 })
 
-import {filter} from './filter.mjs'
+import {filter} from '../src/filter.mjs'
 test('live export strips identities, custom names, diagnostics and unknown providers',()=>{
   const result=filter({providers:[
     {id:'claude',identity:'PRIVATE',error:{message:'PRIVATE'},windows:[]},
@@ -68,7 +68,7 @@ test('live export strips identities, custom names, diagnostics and unknown provi
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 test('dashboard ranks by peak current usage, with zero and unavailable readings last',()=>{
-  const html=readFileSync(new URL('./index.html',import.meta.url),'utf8')
+  const html=readFileSync(new URL('../web/index.html',import.meta.url),'utf8')
   const sort=runInNewContext(html.slice(html.indexOf('function byUsage('),html.indexOf('function render()'))+';byUsage')
   const rows=[
     {id:'claude',windows:[]},
@@ -84,7 +84,7 @@ test('dashboard ranks by peak current usage, with zero and unavailable readings 
 })
 
 test('gauges always show remaining allowance without a display toggle',()=>{
-  const html=readFileSync(new URL('./index.html',import.meta.url),'utf8')
+  const html=readFileSync(new URL('../web/index.html',import.meta.url),'utf8')
   const gauge=runInNewContext(html.slice(html.indexOf('function gauge('),html.indexOf('function byUsage('))+';gauge')
   for(const [used,left] of [[0,100],[28,72],[99.9,0.1],[100,0]]){
     assert.ok(gauge({used,slot:'Session'}).includes('<strong>'+left+'% left</strong>'))

@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import {randomBytes} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
-import {seal} from './sync.mjs'
-import worker from './worker.mjs'
+import {seal} from '../src/sync.mjs'
+import worker from '../src/worker.mjs'
 const token=()=>randomBytes(32).toString('hex')
 const key=token(),READ=token(),WRITE=token()
 const fake={providers:[{id:'codex',identity:'PRIVATE',cookie:'PRIVATE',windows:[{kind:'session',label:'PRIVATE',usedPercent:42}]}]}
@@ -22,7 +22,7 @@ test('separate read/write authorization and encrypted phone round trip',async()=
   assert.equal((await request(WRITE,'PUT',body)).status,204)
   assert.equal(env.DATA.get('latest'),body)
   const storage=new Map(),window={}
-  runInNewContext(readFileSync('cloud.js','utf8'),{window,location:{hash:'#'+READ+key},history:{replaceState(){}},
+  runInNewContext(readFileSync(new URL('../web/cloud.js',import.meta.url),'utf8'),{window,location:{hash:'#'+READ+key},history:{replaceState(){}},
     localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},crypto,TextDecoder,AbortSignal,
     fetch:(_,opts)=>request(opts.headers.authorization.slice(7))})
   const result=await window.cloudRead()

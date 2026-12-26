@@ -1,11 +1,11 @@
 {
   "name": "quotabar-go",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Check AI usage and reset times on your phone with a private dashboard for CodexBar.",
   "scripts": {
-    "test": "node --test test.mjs cloud.test.mjs",
-    "setup": "node setup.mjs",
-    "build": "node build.mjs"
+    "test": "node --test test/server.test.mjs test/cloud.test.mjs",
+    "setup": "node scripts/setup.mjs",
+    "build": "node scripts/build.mjs"
   },
   "keywords": [
     "codexbar",
