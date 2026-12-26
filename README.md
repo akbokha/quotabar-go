@@ -1,6 +1,6 @@
 # QuotaBar Go
 
-**Check AI limits on your phone without sharing your provider credentials with the dashboard.** Keep using the original CodexBar on your Mac and host the encrypted readings in your own Cloudflare account.
+**See what’s left across your AI accounts and when each limit resets. Your provider credentials stay out of the dashboard.** Keep using the original CodexBar on your Mac and host the encrypted readings in your own Cloudflare account.
 
 An unofficial companion to [CodexBar](https://github.com/steipete/CodexBar) by Peter Steinberger and contributors.
 
@@ -10,9 +10,9 @@ An unofficial companion to [CodexBar](https://github.com/steipete/CodexBar) by P
 
 ## Why I built QuotaBar Go
 
-I wanted to check when Claude would reset while my Mac was closed. [CodexBar Mobile](https://github.com/o1xhack/CodexBar-Mobile) already offered an iPhone app with iCloud sync, but it required switching to its companion Mac build. I wanted to keep the original CodexBar in charge of my signed-in accounts and decide exactly what my phone could access.
+I wanted to see which of my AI tools still had room for another session, even with my Mac closed. [CodexBar Mobile](https://github.com/o1xhack/CodexBar-Mobile) already offered an iPhone app with iCloud sync, but it required switching to its companion Mac build. I wanted to keep the original CodexBar in charge of my signed-in accounts and decide exactly what my phone could access.
 
-**My phone needs to know when a limit resets. It doesn’t need permission to use my AI accounts.** QuotaBar Go asks the original CodexBar CLI for a usage report, filters it on the Mac and encrypts the readings before upload. The pairing QR gives your phone a separate read token and decryption key. Neither can sign in to OpenAI, Anthropic or Google.
+**I wanted to give my phone access to my usage stats without giving it access to my AI accounts.** QuotaBar Go asks the original CodexBar CLI for a usage report, filters it on the Mac and encrypts the readings before upload. The pairing QR gives your phone a separate read token and decryption key. Neither can sign in to OpenAI, Anthropic or Google.
 
 You control the deployment and can [revoke phone access](docs/help.md) without changing your provider logins. You still need to trust the software on your Mac and the code served by your Cloudflare account. [Read the security model](SECURITY.md).
 
