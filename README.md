@@ -10,9 +10,11 @@ An unofficial companion to [CodexBar](https://github.com/steipete/CodexBar) by P
 
 ## Why I built QuotaBar Go
 
-I wanted to see which of my AI tools still had room for another session, even with my Mac closed. [CodexBar Mobile](https://github.com/o1xhack/CodexBar-Mobile) already offered an iPhone app with iCloud sync, but it required switching to its companion Mac build. I wanted to keep the original CodexBar in charge of my signed-in accounts and decide exactly what my phone could access.
+I wanted to check my AI limits from my phone while my Mac was closed. [CodexBar Mobile](https://github.com/o1xhack/CodexBar-Mobile) already does that. Its iPhone app pairs with a separately maintained version of CodexBar for Mac.
 
-**I wanted to give my phone access to my usage stats without giving it access to my AI accounts.** QuotaBar Go asks the original CodexBar CLI for a usage report, filters it on the Mac and encrypts the readings before upload. The pairing QR gives your phone a separate read token and decryption key. Neither can sign in to OpenAI, Anthropic or Google.
+**What mattered to me was which Mac app could use my signed-in accounts.** To check a limit, the Mac app may use a session token or cookie. Depending on the provider, that credential can authorize more than a usage check. Switching Mac apps would mean trusting another maintainer and their future updates with that access.
+
+With QuotaBar Go, the original CodexBar still checks my accounts. QuotaBar Go reads its report, filters it down to usage figures and reset times, and encrypts those readings on my Mac. If someone gets my dashboard pairing credentials, they can see my usage, but they can’t use those credentials to sign in or spend my allowance.
 
 You control the deployment and can [revoke phone access](docs/help.md) without changing your provider logins. You still need to trust the software on your Mac and the code served by your Cloudflare account. [Read the security model](SECURITY.md).
 
