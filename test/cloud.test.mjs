@@ -31,3 +31,11 @@ test('separate read/write authorization and encrypted phone round trip',async()=
   storage.set('pair',READ+token())
   await assert.rejects(window.cloudRead())
 })
+
+test('seal refuses to upload when every provider has zero quota windows',()=>{
+  assert.throws(()=>seal({providers:[
+    {id:'codex',windows:[]},
+    {id:'claude',windows:[]},
+    {id:'antigravity',windows:[]}
+  ]},key),/Empty export/)
+})

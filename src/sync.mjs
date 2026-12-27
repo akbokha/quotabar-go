@@ -5,7 +5,7 @@ import {filter} from './filter.mjs'
 
 export function seal(input,key){
   const rows=project(filter(input))
-  if(!rows.length)throw Error('Empty export')
+  if(!rows.some(r=>r.windows.length))throw Error('Empty export')
   const iv=randomBytes(12)
   const cipher=createCipheriv('aes-256-gcm',Buffer.from(key,'hex'),iv)
   return Buffer.concat([iv,cipher.update(JSON.stringify({rows,synced:Date.now()})),cipher.final(),cipher.getAuthTag()]).toString('hex')
