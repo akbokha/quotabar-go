@@ -31,6 +31,7 @@ test('HTTP boundaries and errors',async t=>{
   assert.equal(home.status,200)
   assert.ok(home.headers['content-security-policy'].includes(home.body.match(/nonce="([^"]+)"/)[1]))
   assert.match(home.body,/Unofficial companion/)
+  assert.match(home.body,/https:\/\/github\.com\/akbokha\/quotabar-go/)
   const manifest=JSON.parse((await request('/manifest.webmanifest')).body)
   assert.equal(manifest.name,'QuotaBar Go')
   for(const path of ['/icon-180.png',...manifest.icons.map(icon=>icon.src)])
