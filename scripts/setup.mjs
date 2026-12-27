@@ -3,7 +3,7 @@ import {randomBytes} from 'node:crypto'
 import {homedir} from 'node:os'
 import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {existsSync,mkdirSync,writeFileSync,readFileSync,copyFileSync,unlinkSync,chmodSync} from 'node:fs'
+import {existsSync,mkdirSync,writeFileSync,readFileSync,copyFileSync,unlinkSync,chmodSync,realpathSync} from 'node:fs'
 import {execFileSync,spawn} from 'node:child_process'
 import {createInterface} from 'node:readline/promises'
 
@@ -68,10 +68,11 @@ writeFileSync(id,JSON.stringify(device))
 for(const [src,dest] of [['src/sync.mjs','sync.mjs'],['src/filter.mjs','filter.mjs'],['src/server.mjs','server.mjs'],['scripts/push.sh','push.sh']])copyFileSync(join(root,src),dir+'/'+dest)
 mkdirSync(home+'/Library/LaunchAgents',{recursive:true})
 const xml=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const nodeBin=['/opt/homebrew/bin/node','/usr/local/bin/node'].find(p=>{try{return realpathSync(p)===process.execPath}catch{return false}})||process.execPath
 writeFileSync(plist,`<?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
 <key>Label</key><string>${label}</string>
-<key>ProgramArguments</key><array><string>/bin/sh</string><string>${xml(dir)}/push.sh</string><string>${xml(process.execPath)}</string></array>
+<key>ProgramArguments</key><array><string>/bin/sh</string><string>${xml(dir)}/push.sh</string><string>${xml(nodeBin)}</string></array>
 <key>RunAtLoad</key><true/><key>StartInterval</key><integer>300</integer>
 </dict></plist>`)
 stop()
