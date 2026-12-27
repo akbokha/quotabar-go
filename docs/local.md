@@ -6,9 +6,9 @@ Use Node.js 26.3 or compatible with --permission and --allow-net. From the extra
 
 Open http://127.0.0.1:4783 on the Mac. Demo numbers are fictional. Stop with Ctrl+C. Run tests with `npm test`.
 
-## Live dashboard on macOS
+## Live dashboard on macOS or Linux
 
-Install the original CodexBar in Applications, configure your providers, then run
+Install the original CodexBar in Applications (macOS) or install the `codexbar` Linux CLI on `PATH` (or set `CODEXBAR_CLI`), configure your providers, then run
 
     sh scripts/live.sh
 

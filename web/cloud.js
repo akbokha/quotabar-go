@@ -5,7 +5,7 @@
     if(/^[a-f0-9]{128}$/.test(fragment))localStorage.setItem('pair',fragment)
   }
   window.pairPhone=()=>{
-    const link=prompt('Paste your private QR link from the Mac. Never enter a provider password or token.')
+    const link=prompt('Paste your private QR link from your host machine. Never enter a provider login or API key.')
     if(!link)return
     try{
       const url=new URL(link)

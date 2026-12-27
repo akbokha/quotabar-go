@@ -4,7 +4,7 @@
 
 An unofficial companion to [CodexBar](https://github.com/steipete/CodexBar) by Peter Steinberger and contributors.
 
-[Download for Mac](https://github.com/akbokha/quotabar-go/releases/latest/download/QuotaBar-Go.zip) · [Hosting options](#choose-your-hosting) · [Local mode](docs/local.md) · [Privacy](SECURITY.md)
+[Download (Mac & Linux)](https://github.com/akbokha/quotabar-go/releases/latest/download/QuotaBar-Go.zip) · [Hosting options](#choose-your-hosting) · [Local mode](docs/local.md) · [Privacy](SECURITY.md)
 
 ![Check your limits. Keep control. A phone shows demo readings for Codex and Claude without needing their login credentials.](docs/images/launch.png)
 
@@ -30,20 +30,22 @@ You control the deployment and can [revoke phone access](docs/help.md) without c
 
 QuotaBar Go puts **Codex, Claude, Gemini and Antigravity** on one screen. Each gauge shows how much you have left. Providers with the highest percentage used appear first.
 
-The Mac checks every five minutes while it’s awake and you’re logged in. With cloud sync, even when the Mac sleeps your phone keeps showing the last reading and counting down. **Check the sync time** before relying on a percentage. A countdown reaching zero doesn't confirm a reset.
+QuotaBar Go runs on **macOS** (MacBook or always-on Mac mini) and **Linux** (always-on VPS, Raspberry Pi, or home server) using the CodexBar CLI. It checks every five minutes while the host machine is awake. With cloud sync, even when a laptop sleeps your phone keeps showing the last reading and counting down — or pair an always-on Mac mini / Linux VPS for 24/7 live updates. **Check the sync time** before relying on a percentage. A countdown reaching zero doesn't confirm a reset.
 
 ## Choose your hosting
 
-| Where it runs | When your Mac sleeps | How to start |
+| Where it runs | When your laptop sleeps | How to start |
 | --- | --- | --- |
-| Your Mac, with private phone access via Tailscale | The dashboard is unavailable until your Mac wakes up. | [Run locally](docs/local.md). No Cloudflare account needed. |
-| Your own Cloudflare account | Your phone can open the last encrypted snapshot and show reset countdowns. | [Use the guided installer](#set-up-your-phone). |
+| Your Mac or Linux box, with private phone access via Tailscale | Unavailable while a laptop sleeps; always on with a Mac mini or Linux VPS. | [Run locally](docs/local.md). No Cloudflare account needed. |
+| Your own Cloudflare Free account | Your phone opens the last encrypted snapshot and counts down (or stays live 24/7 from a Mac mini / Linux VPS). | [Use the guided installer](#set-up-your-phone). |
 
 **Prefer another host?** You can adapt the open-source project to your own server or cloud provider. The bundled installer targets Cloudflare Workers and KV. Other cloud deployments require a compatible storage API, changes to the deployment and pairing flow, and an update to the uploader’s `workers.dev` address check. Changing the URL alone won’t work.
 
 ## Set up your phone
 
-These steps cover **optional Cloudflare sync**. For a Mac-only setup, follow the [local guide](docs/local.md).
+These steps cover **optional Cloudflare sync** (fits inside Cloudflare's $0/month Free plan). For a local-only setup, follow the [local guide](docs/local.md).
+
+### macOS (MacBook or always-on Mac mini)
 
 You'll need a Mac with [CodexBar](https://github.com/steipete/CodexBar/releases) in Applications, [Node.js 26 or newer](https://nodejs.org/en/download) with npm, and a [Cloudflare account](https://dash.cloudflare.com/sign-up). No GitHub account, custom domain or phone app required.
 
@@ -51,6 +53,19 @@ You'll need a Mac with [CodexBar](https://github.com/steipete/CodexBar/releases)
 2. **Run the installer.** [Download the ZIP](https://github.com/akbokha/quotabar-go/releases/latest/download/QuotaBar-Go.zip), unzip it and open **Setup.command**. It's a shell script. If you prefer Terminal, type `sh ` with a trailing space, drag the file into Terminal and press Return.
 3. **Sign in to Cloudflare.** Confirm the setup prompt and authorize Wrangler in your browser. Pick a workers.dev subdomain if asked. The installer deploys your own copy and starts a background sync agent.
 4. **Scan the QR code** that opens in Preview. Open the link in Safari and allow a minute for the first update. Use **Share → Add to Home Screen** for quick access.
+
+### Linux (always-on VPS, Raspberry Pi, or home server)
+
+Install the [CodexBar Linux CLI](https://github.com/steipete/CodexBar/releases) (`codexbar` on `PATH`, or set `CODEXBAR_CLI`) and [Node.js 26 or newer](https://nodejs.org/en/download), then run:
+
+```sh
+git clone https://github.com/akbokha/quotabar-go.git
+cd quotabar-go
+npm ci --no-audit --no-fund --ignore-scripts
+CLOUDFLARE_API_TOKEN="your-workers-token" node scripts/setup.mjs
+```
+
+On Linux, the installer deploys your personal Worker, installs a 5-minute `systemd --user` timer (or `cron` job if systemd isn't active), stores keys under `~/.config/quotabar-go` (`0700`), and prints a **scannable QR code directly in your terminal**. For headless SSH sessions, run `loginctl enable-linger "$USER"` so the user timer keeps syncing after you disconnect.
 
 **Keep your QR private.** Anyone with it can read your dashboard. The installer never asks you to paste a provider login, API key or session cookie. [Pair another device or revoke access](docs/help.md).
 
