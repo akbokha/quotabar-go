@@ -52,7 +52,7 @@ You'll need a Mac with [CodexBar](https://github.com/steipete/CodexBar/releases)
 3. **Sign in to Cloudflare.** Confirm the setup prompt and authorize Wrangler in your browser. Pick a workers.dev subdomain if asked. The installer deploys your own copy and starts a background sync agent.
 4. **Scan the QR code** that opens in Preview. Open the link in Safari and allow a minute for the first update. Use **Share → Add to Home Screen** for quick access.
 
-**Keep your QR private.** Anyone with it can read your dashboard. The installer never asks you to paste an AI provider password, API key or session cookie. [Pair another device or revoke access](docs/help.md).
+**Keep your QR private.** Anyone with it can read your dashboard. The installer never asks you to paste a provider login, API key or session cookie. [Pair another device or revoke access](docs/help.md).
 
 Prefer to try the interface first? Run `sh scripts/start.sh --demo` from the extracted folder and open [localhost](http://127.0.0.1:4783). Demo mode uses fictional readings and needs no Cloudflare account.
 
