@@ -81,7 +81,7 @@ Five-minute sync uses up to 288 scheduled writes per day. That fits the [Cloudfl
 
 ## On a larger screen
 
-![Demo showing aligned session and weekly gauges for Codex, Claude and Gemini](docs/images/desktop.png)
+![Demo showing aligned session and weekly gauges for Claude, Codex and Antigravity](docs/images/desktop.png)
 
 Provider support depends on your CodexBar version and account. Missing limits appear as unavailable. Claude usage through Antigravity belongs to Google's quota, separate from a direct Anthropic subscription.
 

@@ -93,7 +93,7 @@ function render(){
   statusLine.textContent=demo?'Demo data':rows.length?rows.length+' provider'+(rows.length===1?'':'s'):'No providers'
   if(data.synced){
     const age=Math.max(0,Math.floor((Date.now()-data.synced)/60000))
-    statusLine.textContent=age?'Synced '+age<60?age+'m ago':duration(age*60)+' ago':'Just synced'
+    statusLine.textContent=age?'Synced '+(age<60?age+'m ago':duration(age*60)+' ago'):'Just synced'
     statusLine.className=age>=15?'warn':''
   }else statusLine.className=demo?'warn':''
 

@@ -34,11 +34,31 @@ export function project(snapshot) {
 
 function example() {
   const time = minutes => new Date(Date.now()+minutes*60000).toISOString()
-  return { entries: providers.slice(0,3).map((provider,i) => ({
-    provider, updatedAt: time(-2),
-    primary: {usedPercent:[38,91,24][i], windowMinutes:300, resetsAt:time([134,43,201][i])},
-    secondary: {usedPercent:[72,64,18][i], windowMinutes:10080, resetsAt:time([3240,5040,6210][i])}
-  })) }
+  return { entries: [
+    {
+      provider: 'claude', updatedAt: time(-2),
+      safeWindows: [
+        { title: 'Session', usedPercent: 82, resetsAt: time(43) },
+        { title: 'Weekly', usedPercent: 66, resetsAt: time(3720) }
+      ]
+    },
+    {
+      provider: 'codex', updatedAt: time(-2),
+      safeWindows: [
+        { title: 'Session', usedPercent: 71, resetsAt: time(134) },
+        { title: 'Weekly', usedPercent: 59, resetsAt: time(4680) }
+      ]
+    },
+    {
+      provider: 'antigravity', updatedAt: time(-2),
+      safeWindows: [
+        { title: 'Gemini · 5h', usedPercent: 54, resetsAt: time(200) },
+        { title: 'Gemini · Week', usedPercent: 38, resetsAt: time(6840) },
+        { title: 'Claude · 5h', usedPercent: 62, resetsAt: time(105) },
+        { title: 'Claude · Week', usedPercent: 45, resetsAt: time(7740) }
+      ]
+    }
+  ] }
 }
 
 export function create(read, demo=false, hostname='') {
