@@ -18,6 +18,8 @@ That gave me pause. CodexBar can access sensitive credentials to retrieve usage 
 
 **I wanted to check my usage without giving another app the keys to my AI accounts.**
 
+![Security architecture comparing a fork-based companion with QuotaBar Go: original CodexBar stays the only app with your AI logins on your Mac, while QuotaBar Go filters and encrypts usage percentages before they reach your chosen host and phone.](docs/images/safety.png)
+
 So I built QuotaBar Go. It lets the original CodexBar handle authentication, filters the usage report on your Mac and makes the readings available on your phone. With cloud sync enabled, your Mac encrypts each reading before upload.
 
 Even if someone obtains your dashboard credentials, they cannot use them to access your AI accounts or consume your subscriptions.
